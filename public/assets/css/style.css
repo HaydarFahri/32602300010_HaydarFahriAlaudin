@@ -1,0 +1,181 @@
+/* ==== GLOBAL RESET ==== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background-color: #f4f8fc;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==== NAVBAR ==== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar-brand span {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #007bff;
+}
+
+.navbar-page ul,
+.navbar-sosmed ul {
+    display: flex;
+    list-style: none;
+    gap: 1.2rem;
+}
+
+.navbar-page a,
+.navbar-sosmed a {
+    font-weight: 500;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.navbar-page a:hover,
+.navbar-sosmed a:hover {
+    color: #007bff;
+}
+
+.burger-btn {
+    display: none;
+}
+
+/* ==== BANNER ==== */
+.banner {
+    background-image: url('../images/haydar.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    position: relative;
+}
+
+.banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.banner-text {
+    position: relative;
+    z-index: 1;
+}
+
+.banner-text h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px #000;
+}
+
+.banner-text p {
+    font-size: 1rem;
+    margin-top: 8px;
+}
+
+/* ==== CONTAINER ==== */
+.container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* ==== SECTION ==== */
+.about, .experience {
+    background-color: transparent;
+    color: #333;
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.1);
+}
+
+.about h1, .experience h2 {
+    margin-bottom: 1rem;
+    color: #007bff;
+}
+
+.about p {
+    font-size: 1rem;
+    text-align: justify;
+}
+
+/* ==== EXPERIENCE TABLE ==== */
+.experience table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #333;
+    background-color: #fff;
+    border: 1px solid #ddd;
+}
+
+.experience th,
+.experience td {
+    border: 1px solid #007bff;
+    padding: 1rem;
+    text-align: left;
+}
+
+.experience th {
+    background-color: #e6f0ff;
+    color: #007bff;
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 768px) {
+    .navbar-page,
+    .navbar-sosmed {
+        display: none;
+        flex-direction: column;
+        background-color: #ffffff;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 1rem;
+    }
+
+    .navbar-page.active,
+    .navbar-sosmed.active {
+        display: flex;
+    }
+
+    .burger-btn {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: #007bff;
+    }
+
+    .banner-text h1 {
+        font-size: 1.5rem;
+    }
+
+    .banner-text p {
+        font-size: 0.875rem;
+    }
+}
